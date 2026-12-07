@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MerchPage } from './components/MerchPage';
 import { OverviewPage } from './components/OverviewPage';
+import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { SiteStudioModal } from './components/SiteStudioModal';
 import { SponsorFooter } from './components/SponsorFooter';
 import { TicketsPage } from './components/TicketsPage';
@@ -413,6 +414,8 @@ export default function App() {
         onNavigate={handleNavigate}
         onOpenStudio={() => setStudioOpen(true)}
       />
+
+      <ScrollToTopButton />
 
       <SiteStudioModal
         isOpen={studioOpen}
