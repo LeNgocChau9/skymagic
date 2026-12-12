@@ -147,6 +147,15 @@ export default function App() {
   const [studioOpen, setStudioOpen] = useState(false);
 
   useEffect(() => {
+    if (!studioOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStudioOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [studioOpen]);
+
+  useEffect(() => {
     const onPopState = () => {
       setCurrentPage(getInitialPageFromUrl());
     };
