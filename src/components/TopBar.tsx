@@ -73,6 +73,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('tickets')}
+            aria-current={currentPage === 'tickets' ? 'page' : undefined}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
               currentPage === 'tickets'
                 ? 'bg-amber-500 text-[#09090B]'
@@ -86,6 +87,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('merch')}
+            aria-current={currentPage === 'merch' ? 'page' : undefined}
             className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-xs sm:text-sm font-semibold text-[#09090B] transition-colors hover:bg-amber-400 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <ShoppingBag className="h-4 w-4 shrink-0" />
