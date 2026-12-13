@@ -156,6 +156,17 @@ export default function App() {
   }, [studioOpen]);
 
   useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if (!e.altKey) return;
+      if (e.key === '1') handleNavigate('overview');
+      else if (e.key === '2') handleNavigate('tickets');
+      else if (e.key === '3') handleNavigate('merch');
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, []);
+
+  useEffect(() => {
     const onPopState = () => {
       setCurrentPage(getInitialPageFromUrl());
     };
