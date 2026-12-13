@@ -43,6 +43,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   >('all');
   const [teamTab, setTeamTab] = useState<'free-fire' | 'aov'>('free-fire');
   const [ffGroupFilter, setFfGroupFilter] = useState<'ALL' | FreeFireGroup>('ALL');
+  const [teamQuery, setTeamQuery] = useState('');
   const [standingsTab, setStandingsTab] = useState<'both' | 'free-fire' | 'aov'>('both');
   const [ffTableView, setFfTableView] = useState<'both' | 'final' | 'group'>('both');
   const [posterError, setPosterError] = useState(false);
@@ -63,9 +64,28 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
   }, [schedule, scheduleGameFilter, schedulePhaseFilter]);
 
   const displayedFfTeams = useMemo(() => {
-    if (ffGroupFilter === 'ALL') return freeFireTeams;
-    return freeFireTeams.filter((t) => t.group === ffGroupFilter);
-  }, [freeFireTeams, ffGroupFilter]);
+    const q = teamQuery.trim().toLowerCase();
+    return freeFireTeams.filter((t) => {
+      const matchGroup = ffGroupFilter === 'ALL' || t.group === ffGroupFilter;
+      const matchQuery =
+        !q ||
+        t.name.toLowerCase().includes(q) ||
+        t.tag.toLowerCase().includes(q) ||
+        t.captain.toLowerCase().includes(q);
+      return matchGroup && matchQuery;
+    });
+  }, [freeFireTeams, ffGroupFilter, teamQuery]);
+
+  const displayedAovTeams = useMemo(() => {
+    const q = teamQuery.trim().toLowerCase();
+    if (!q) return aovTeams;
+    return aovTeams.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.tag.toLowerCase().includes(q) ||
+        t.captain.toLowerCase().includes(q)
+    );
+  }, [aovTeams, teamQuery]);
 
   const sortedFfGroupStandings = useMemo(() => {
     return [...ffGroupStandings].sort(
@@ -366,8 +386,18 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
         )}
 
+        <div className="mt-4">
+          <input
+            type="search"
+            value={teamQuery}
+            onChange={(e) => setTeamQuery(e.target.value)}
+            placeholder="Tìm đội tuyển theo tên, tag hoặc đội trưởng..."
+            className="w-full max-w-sm rounded-lg border border-white/10 bg-[#11131A] px-3.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
+          />
+        </div>
+
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(teamTab === 'free-fire' ? displayedFfTeams : aovTeams).map((team) => (
+          {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).map((team) => (
             <div
               key={team.id}
               className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#11131A] p-4"
