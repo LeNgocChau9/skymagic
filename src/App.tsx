@@ -392,7 +392,7 @@ export default function App() {
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#09090B] text-slate-100">
+    <div data-page={currentPage} className="min-h-screen flex flex-col bg-[#09090B] text-slate-100">
       <div
         className="fixed top-0 left-0 z-50 h-0.5 bg-amber-500 transition-[width] duration-100"
         style={{ width: `${scrollProgress}%` }}
