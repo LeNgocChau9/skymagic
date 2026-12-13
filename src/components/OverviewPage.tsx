@@ -277,7 +277,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 }}
                 className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 transition-colors hover:bg-amber-500/20 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Đặt lại
+                Xóa bộ lọc
               </button>
             )}
           </div>
