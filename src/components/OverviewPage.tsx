@@ -212,7 +212,10 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
               {siteCopy.scheduleTitle}
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-slate-400">
-              {siteCopy.scheduleSubtitle}
+              {siteCopy.scheduleSubtitle}{' '}
+              <span className="font-mono text-amber-400/90">
+                ({filteredSchedule.length}/{schedule.length})
+              </span>
             </p>
           </div>
 
@@ -407,6 +410,15 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
             placeholder="Tìm đội tuyển theo tên, tag hoặc đội trưởng..."
             className="w-full max-w-sm rounded-lg border border-white/10 bg-[#11131A] px-3.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
           />
+          {teamQuery && (
+            <button
+              type="button"
+              onClick={() => setTeamQuery('')}
+              className="ml-2 rounded-lg border border-white/10 bg-[#11131A] px-2.5 py-2 text-xs text-slate-300 hover:text-white cursor-pointer"
+            >
+              Xóa
+            </button>
+          )}
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

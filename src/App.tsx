@@ -145,6 +145,17 @@ export default function App() {
   );
 
   const [studioOpen, setStudioOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!studioOpen) return;
@@ -382,6 +393,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#09090B] text-slate-100">
+      <div
+        className="fixed top-0 left-0 z-50 h-0.5 bg-amber-500 transition-[width] duration-100"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
       <TopBar
         brand={brand}
         currentPage={currentPage}
