@@ -402,27 +402,38 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           </div>
         )}
 
-        <div className="mt-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <input
             type="search"
             value={teamQuery}
             onChange={(e) => setTeamQuery(e.target.value)}
-            placeholder="Tìm đội tuyển theo tên, tag hoặc đội trưởng..."
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setTeamQuery('');
+            }}
+            placeholder="Tìm đội tuyển theo tên, tag hoặc đội trưởng (Esc để xóa)..."
             className="w-full max-w-sm rounded-lg border border-white/10 bg-[#11131A] px-3.5 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-amber-500 focus:outline-none"
           />
           {teamQuery && (
             <button
               type="button"
               onClick={() => setTeamQuery('')}
-              className="ml-2 rounded-lg border border-white/10 bg-[#11131A] px-2.5 py-2 text-xs text-slate-300 hover:text-white cursor-pointer"
+              className="rounded-lg border border-white/10 bg-[#11131A] px-2.5 py-2 text-xs text-slate-300 hover:text-white cursor-pointer"
             >
               Xóa
             </button>
           )}
+          <span className="text-xs font-mono text-slate-400">
+            ({(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).length} đội)
+          </span>
         </div>
 
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).map((team) => (
+          {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).length === 0 ? (
+            <div className="col-span-full rounded-xl border border-white/10 bg-[#11131A] p-8 text-center text-sm text-slate-400">
+              Không tìm thấy đội tuyển nào khớp với "{teamQuery}".
+            </div>
+          ) : (
+            (teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).map((team) => (
             <div
               key={team.id}
               className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#11131A] p-4"
@@ -453,7 +464,8 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
                 </div>
               </div>
             </div>
-          ))}
+          ))
+          )}
         </div>
       </section>
 
