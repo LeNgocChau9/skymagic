@@ -66,6 +66,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             Bảng xếp hạng
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('overview', 'nha-tai-tro')}
+            className="text-slate-300 transition-colors hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            Nhà tài trợ
+          </button>
         </nav>
 
         {/* Top Right: 2 Next-Page Action Buttons (Mua Vé & Merchandise) */}
@@ -73,6 +80,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('tickets')}
+            title="Mua Vé (Alt+2)"
             aria-current={currentPage === 'tickets' ? 'page' : undefined}
             className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
               currentPage === 'tickets'
@@ -87,6 +95,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('merch')}
+            title="Merchandise (Alt+3)"
             aria-current={currentPage === 'merch' ? 'page' : undefined}
             className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-xs sm:text-sm font-semibold text-[#09090B] transition-colors hover:bg-amber-400 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
           >

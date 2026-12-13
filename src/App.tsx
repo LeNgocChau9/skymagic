@@ -3,6 +3,7 @@ import { MerchPage } from './components/MerchPage';
 import { OverviewPage } from './components/OverviewPage';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { SiteStudioModal } from './components/SiteStudioModal';
+import { DEMO_MODULE_01 } from './utils/demo/demo01';
 import { SponsorFooter } from './components/SponsorFooter';
 import { TicketsPage } from './components/TicketsPage';
 import { TopBar } from './components/TopBar';

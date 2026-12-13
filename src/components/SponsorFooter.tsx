@@ -28,7 +28,7 @@ export const SponsorFooter: React.FC<SponsorFooterProps> = ({
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#0B0D12]">
+    <footer id="nha-tai-tro" className="border-t border-white/10 bg-[#0B0D12]">
       {/* 5 Main Sponsor Logo Slots */}
       <div className="mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-8">
         <div>
@@ -101,6 +101,13 @@ export const SponsorFooter: React.FC<SponsorFooterProps> = ({
               className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Merchandise
+            </button>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Về đầu trang
             </button>
             <button
               type="button"
