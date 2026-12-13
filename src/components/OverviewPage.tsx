@@ -396,40 +396,56 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({
           />
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).map((team) => (
-            <div
-              key={team.id}
-              className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#11131A] p-4"
+        {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).length === 0 ? (
+          <div className="mt-6 rounded-xl border border-white/10 bg-[#11131A] p-8 text-center text-sm text-slate-400">
+            <p>Không tìm thấy đội tuyển nào phù hợp.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setTeamQuery('');
+                setFfGroupFilter('ALL');
+              }}
+              className="mt-3 rounded-lg border border-amber-500/40 px-3.5 py-1.5 text-xs font-semibold text-amber-400 hover:bg-amber-500/10 cursor-pointer"
             >
-              <TeamEmblem
-                logoUrl={team.logoUrl}
-                tag={team.tag}
-                name={team.name}
-                accentHex={team.accentHex}
-                size="md"
-              />
+              Xóa bộ lọc
+            </button>
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {(teamTab === 'free-fire' ? displayedFfTeams : displayedAovTeams).map((team) => (
+              <div
+                key={team.id}
+                className="flex items-center gap-4 rounded-xl border border-white/10 bg-[#11131A] p-4"
+              >
+                <TeamEmblem
+                  logoUrl={team.logoUrl}
+                  tag={team.tag}
+                  name={team.name}
+                  accentHex={team.accentHex}
+                  size="md"
+                />
 
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5 text-xs text-slate-400">
-                  <span>
-                    {team.game === 'free-fire' ? `Bảng ${team.group}` : `Hạt giống #${team.seed}`}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono text-slate-300">{team.tag}</span>
-                </div>
-                <div className="mt-0.5 truncate text-sm font-semibold text-white">
-                  {team.name}
-                </div>
-                <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
-                  <span>{team.region}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Đội trưởng: {team.captain}</span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                    <span>
+                      {team.game === 'free-fire' ? `Bảng ${team.group}` : `Hạt giống #${team.seed}`}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono text-slate-300">{team.tag}</span>
+                  </div>
+                  <div className="mt-0.5 truncate text-sm font-semibold text-white">
+                    {team.name}
+                  </div>
+                  <div className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
+                    <span>{team.region}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Đội trưởng: {team.captain}</span>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* SECTION 3: BẢNG XẾP HẠNG & THỂ THỨC 2 TỰA GAME */}
