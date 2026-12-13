@@ -1,5 +1,5 @@
-import React from 'react';
-import { Award } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, Check, Share2 } from 'lucide-react';
 import { PageView, SiteCopyConfig, SponsorSlot } from '../types/esports';
 
 interface SponsorFooterProps {
@@ -15,6 +15,18 @@ export const SponsorFooter: React.FC<SponsorFooterProps> = ({
   onNavigate,
   onOpenStudio,
 }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard errors cleanly
+    }
+  };
+
   return (
     <footer className="border-t border-white/10 bg-[#0B0D12]">
       {/* 5 Main Sponsor Logo Slots */}
@@ -89,6 +101,14 @@ export const SponsorFooter: React.FC<SponsorFooterProps> = ({
               className="hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Merchandise
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copied ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Share2 className="h-3.5 w-3.5" />}
+              <span>{copied ? 'Đã sao chép!' : 'Chia sẻ'}</span>
             </button>
             <button
               type="button"
